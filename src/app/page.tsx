@@ -6,6 +6,8 @@ import Projects from "@/components/Projects";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -16,7 +18,7 @@ const jsonLd = {
       jobTitle: "Junior Fullstack Developer",
       description:
         "Junior Fullstack Developer specializzato nello sviluppo web moderno con JavaScript, TypeScript, React, Next.js, Angular, Node.js, PHP, Python, HTML, CSS, Tailwind CSS e Bootstrap.",
-      image: "/alessandro.jpg",
+      image: `${basePath}/alessandro.jpg`,
       email: "mailto:alessandro.rizzioli@tiscali.it",
       sameAs: [
         "https://github.com/AlessRizz",

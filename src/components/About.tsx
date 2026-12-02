@@ -1,5 +1,7 @@
 import Image from "next/image";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export default function About() {
   return (
     <section id="about" className="py-24 px-6" aria-labelledby="about-heading">
@@ -15,7 +17,7 @@ export default function About() {
             <div className="relative w-60 h-60 sm:w-72 sm:h-72 rounded-2xl bg-gradient-to-br from-blue-600 via-blue-400 to-blue-600 p-1 shadow-2xl shadow-blue-500/15">
               <div className="relative w-full h-full rounded-2xl overflow-hidden bg-card-bg">
                 <Image
-                  src="/alessandro.webp"
+                  src={`${basePath}/alessandro.webp`}
                   alt="Fotografia di Alessandro Rizzioli, Junior Fullstack Developer"
                   width={288}
                   height={288}

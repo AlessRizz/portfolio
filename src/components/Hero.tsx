@@ -1,5 +1,7 @@
 import Image from "next/image";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export default function Hero() {
   return (
     <section
@@ -19,7 +21,7 @@ export default function Hero() {
         <div className="relative mx-auto mb-6 w-28 h-28 sm:w-32 sm:h-32 rounded-full p-1 bg-gradient-to-tr from-blue-600 to-blue-400 shadow-xl shadow-blue-500/20">
           <div className="relative w-full h-full rounded-full overflow-hidden bg-card-bg">
             <Image
-              src="/alessandro.webp"
+              src={`${basePath}/alessandro.webp`}
               alt="Fotografia di Alessandro Rizzioli"
               width={128}
               height={128}

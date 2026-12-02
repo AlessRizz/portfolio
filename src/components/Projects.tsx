@@ -1,5 +1,7 @@
 import Image from "next/image";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 const projects = [
   {
     title: "EventHub",
@@ -8,7 +10,7 @@ const projects = [
       "Piattaforma full stack per la scoperta, creazione e prenotazione di eventi. Frontend in React, backend REST in Node.js/Express con database PostgreSQL, autenticazione sicura JWT, permessi basati su ruoli (admin, organizer, participant) e upload multimediale.",
     tags: ["React", "Node.js", "Express", "PostgreSQL", "JWT", "Team Project"],
     link: "https://github.com/AlessRizz/bw2-team2",
-    image: "/projects/eventhub.svg",
+    image: `${basePath}/projects/eventhub.svg`,
     isTeam: true,
   },
   {
@@ -18,7 +20,7 @@ const projects = [
       "Sito web ufficiale della cover band pop-rock veronese, sviluppato come SPA con React, Vite e Tailwind CSS. Include gestione date dei concerti live, storia del gruppo, scaletta musicale, widget WhatsApp e form contatti con EmailJS.",
     tags: ["React", "Vite", "Tailwind CSS", "JavaScript", "EmailJS"],
     link: "https://www.smettoquandovoglio.org",
-    image: "/projects/smettoquandovoglio.webp",
+    image: `${basePath}/projects/smettoquandovoglio.webp`,
     isTeam: false,
   },
   {
@@ -28,7 +30,7 @@ const projects = [
       "Sito web e portfolio artistico dedicato alle opere pittoriche e decorazioni su mobili di Fausto Rizzioli. Realizzato in React e TypeScript (TSX) con Vite, routing client-side (React Router DOM), galleria interattiva con lightbox modale e styling con Tailwind CSS.",
     tags: ["React", "TypeScript", "React Router", "Vite", "Tailwind CSS"],
     link: "https://faustorizzioli.altervista.org",
-    image: "/projects/faustorizzioli.webp",
+    image: `${basePath}/projects/faustorizzioli.webp`,
     isTeam: false,
   },
 ];
