@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="eh-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="50%" stop-color="#1e1145" />
+      <stop offset="100%" stop-color="#0b0f19" />
+    </linearGradient>
+    <linearGradient id="eh-accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8b5cf6" />
+      <stop offset="100%" stop-color="#ec4899" />
+    </linearGradient>
+    <linearGradient id="eh-card" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e2238" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#121526" stop-opacity="0.95" />
+    </linearGradient>
+    <linearGradient id="eh-eventcard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2a2e4d" />
+      <stop offset="100%" stop-color="#1a1c30" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="450" fill="url(#eh-bg)" />
+
+  <!-- Ambient light -->
+  <circle cx="250" cy="120" r="180" fill="#8b5cf6" opacity="0.18" filter="blur(50px)" />
+  <circle cx="620" cy="320" r="160" fill="#ec4899" opacity="0.15" filter="blur(50px)" />
+
+  <!-- App Window -->
+  <rect x="90" y="50" width="620" height="350" rx="14" fill="url(#eh-card)" stroke="#3730a3" stroke-width="1.2" />
+
+  <!-- Window Header -->
+  <rect x="90" y="50" width="620" height="40" rx="14" fill="#131627" />
+  <rect x="90" y="78" width="620" height="12" fill="#131627" />
+  <line x1="90" y1="90" x2="710" y2="90" stroke="#252a42" stroke-width="1" />
+
+  <!-- Window dots -->
+  <circle cx="115" cy="70" r="5" fill="#ef4444" />
+  <circle cx="130" cy="70" r="5" fill="#f59e0b" />
+  <circle cx="145" cy="70" r="5" fill="#10b981" />
+
+  <!-- Brand logo -->
+  <rect x="175" y="60" width="20" height="20" rx="6" fill="url(#eh-accent)" />
+  <text x="202" y="75" fill="#f8fafc" font-family="system-ui, sans-serif" font-weight="bold" font-size="13">EventHub</text>
+
+  <!-- Team Badge -->
+  <rect x="580" y="62" width="105" height="18" rx="9" fill="#8b5cf6" fill-opacity="0.2" stroke="#8b5cf6" stroke-width="0.8" />
+  <text x="632" y="75" fill="#c4b5fd" font-family="system-ui, sans-serif" font-weight="600" font-size="9" text-anchor="middle">👥 TEAM PROJECT</text>
+
+  <!-- Hero inside app -->
+  <text x="400" y="130" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="800" font-size="20" text-anchor="middle">Scopri, Crea e Vivi Eventi Unici</text>
+  <text x="400" y="152" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle">Piattaforma Full Stack con Autenticazione JWT, Ruoli e Gestione Prenotazioni</text>
+
+  <!-- Search Bar -->
+  <rect x="210" y="170" width="380" height="32" rx="16" fill="#0c0e1a" stroke="#3730a3" stroke-width="1" />
+  <text x="235" y="190" fill="#64748b" font-family="system-ui, sans-serif" font-size="11">🔍 Cerca eventi per nome, città, data o categoria...</text>
+  <rect x="520" y="174" width="62" height="24" rx="12" fill="url(#eh-accent)" />
+  <text x="551" y="190" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="600" font-size="10" text-anchor="middle">Cerca</text>
+
+  <!-- Event Cards -->
+  <!-- Card 1 -->
+  <rect x="125" y="222" width="165" height="150" rx="10" fill="url(#eh-eventcard)" stroke="#2e3557" stroke-width="1" />
+  <rect x="125" y="222" width="165" height="65" rx="10" fill="#3b2d66" />
+  <text x="207" y="260" fill="#c084fc" font-family="system-ui, sans-serif" font-weight="bold" font-size="20" text-anchor="middle">🎵</text>
+  <text x="135" y="304" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="700" font-size="11">Live Music Fest 2026</text>
+  <text x="135" y="320" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9">📍 Milano • 12 Giugno</text>
+  <rect x="135" y="332" width="45" height="14" rx="7" fill="#8b5cf6" fill-opacity="0.3" />
+  <text x="157" y="342" fill="#c4b5fd" font-family="system-ui, sans-serif" font-size="8" text-anchor="middle">Concerti</text>
+  <rect x="220" y="332" width="60" height="22" rx="6" fill="#8b5cf6" />
+  <text x="250" y="347" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="bold" font-size="9" text-anchor="middle">Prenota</text>
+
+  <!-- Card 2 -->
+  <rect x="315" y="222" width="165" height="150" rx="10" fill="url(#eh-eventcard)" stroke="#2e3557" stroke-width="1" />
+  <rect x="315" y="222" width="165" height="65" rx="10" fill="#1e3a5f" />
+  <text x="397" y="260" fill="#38bdf8" font-family="system-ui, sans-serif" font-weight="bold" font-size="20" text-anchor="middle">💻</text>
+  <text x="325" y="304" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="700" font-size="11">Web Dev Summit</text>
+  <text x="325" y="320" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9">📍 Roma • 24 Luglio</text>
+  <rect x="325" y="332" width="55" height="14" rx="7" fill="#0284c7" fill-opacity="0.3" />
+  <text x="352" y="342" fill="#7dd3fc" font-family="system-ui, sans-serif" font-size="8" text-anchor="middle">Tecnologia</text>
+  <rect x="410" y="332" width="60" height="22" rx="6" fill="#0284c7" />
+  <text x="440" y="347" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="bold" font-size="9" text-anchor="middle">Prenota</text>
+
+  <!-- Card 3 -->
+  <rect x="505" y="222" width="165" height="150" rx="10" fill="url(#eh-eventcard)" stroke="#2e3557" stroke-width="1" />
+  <rect x="505" y="222" width="165" height="65" rx="10" fill="#4a1d48" />
+  <text x="587" y="260" fill="#f472b6" font-family="system-ui, sans-serif" font-weight="bold" font-size="20" text-anchor="middle">🎨</text>
+  <text x="515" y="304" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="700" font-size="11">Modern Art Expo</text>
+  <text x="515" y="320" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="9">📍 Verona • 05 Agosto</text>
+  <rect x="515" y="332" width="40" height="14" rx="7" fill="#db2777" fill-opacity="0.3" />
+  <text x="535" y="342" fill="#fbcfe8" font-family="system-ui, sans-serif" font-size="8" text-anchor="middle">Mostre</text>
+  <rect x="600" y="332" width="60" height="22" rx="6" fill="#db2777" />
+  <text x="630" y="347" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="bold" font-size="9" text-anchor="middle">Prenota</text>
+</svg>
