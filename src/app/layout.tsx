@@ -17,6 +17,7 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://alessrizz.github.io"),
   title: "Alessandro Rizzioli | Junior Fullstack Developer",
   description:
     "Portfolio di Alessandro Rizzioli — Junior Fullstack Developer specializzato in JavaScript, React, Next.js, Angular, Node.js, PHP e Python.",
@@ -41,8 +42,25 @@ export const metadata: Metadata = {
     title: "Alessandro Rizzioli | Junior Fullstack Developer",
     description:
       "Portfolio di Alessandro Rizzioli — Junior Fullstack Developer specializzato in JavaScript, React, Next.js, Angular, Node.js e PHP.",
+    url: "https://alessrizz.github.io/portfolio/",
+    siteName: "Alessandro Rizzioli Portfolio",
     type: "website",
     locale: "it_IT",
+    images: [
+      {
+        url: "/portfolio/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Alessandro Rizzioli — Junior Fullstack Developer",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Alessandro Rizzioli | Junior Fullstack Developer",
+    description:
+      "Portfolio di Alessandro Rizzioli — Junior Fullstack Developer specializzato in JavaScript, React, Next.js, Angular, Node.js e PHP.",
+    images: ["/portfolio/og-image.png"],
   },
 };
 
