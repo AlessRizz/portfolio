@@ -14,7 +14,7 @@ export default function About() {
         <div className="mt-12 grid gap-8 md:grid-cols-2 items-center">
           {/* Real Photo with gradient border */}
           <div className="flex justify-center">
-            <div className="relative w-60 h-60 sm:w-72 sm:h-72 rounded-2xl bg-gradient-to-br from-blue-600 via-blue-400 to-blue-600 p-1 shadow-2xl shadow-blue-500/15">
+            <div className="relative w-60 h-60 sm:w-72 sm:h-72 rounded-2xl bg-linear-to-br from-blue-600 via-blue-400 to-blue-600 p-1 shadow-2xl shadow-blue-500/15">
               <div className="relative w-full h-full rounded-2xl overflow-hidden bg-card-bg">
                 <Image
                   src={`${basePath}/alessandro.webp`}

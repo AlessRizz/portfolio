@@ -10,7 +10,7 @@ const projects = [
       "Piattaforma full stack per la scoperta, creazione e prenotazione di eventi. Frontend in React, backend REST in Node.js/Express con database PostgreSQL, autenticazione sicura JWT, permessi basati su ruoli (admin, organizer, participant) e upload multimediale.",
     tags: ["React", "Node.js", "Express", "PostgreSQL", "JWT", "Team Project"],
     link: "https://github.com/AlessRizz/bw2-team2",
-    image: `${basePath}/projects/eventhub.svg`,
+    image: `${basePath}/projects/eventhub.jpg`,
     isTeam: true,
   },
   {

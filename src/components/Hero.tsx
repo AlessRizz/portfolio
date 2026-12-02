@@ -7,18 +7,18 @@ export default function Hero() {
     <section
       id="hero"
       aria-label="Presentazione principale"
-      className="relative flex flex-col items-center justify-center min-h-screen px-6 pt-24 text-center overflow-hidden"
+      className="relative flex flex-col items-center justify-center min-h-dvh px-6 pt-28 pb-16 text-center overflow-hidden"
     >
       {/* Background ambient lighting - purely GPU-composited, zero repaint */}
       <div className="absolute inset-0 -z-10 pointer-events-none" aria-hidden="true">
-        <div className="absolute inset-0 bg-gradient-to-b from-blue-500/5 via-transparent to-blue-400/5" />
+        <div className="absolute inset-0 bg-linear-to-b from-blue-500/5 via-transparent to-blue-400/5" />
         <div className="absolute top-1/4 left-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-blue-500/10 rounded-full blur-3xl transform-gpu" />
         <div className="absolute bottom-1/4 right-1/4 w-64 sm:w-80 h-64 sm:h-80 bg-blue-400/10 rounded-full blur-3xl transform-gpu" />
       </div>
 
       <div className="max-w-3xl animate-fade-in-up">
         {/* Profile Avatar */}
-        <div className="relative mx-auto mb-6 w-28 h-28 sm:w-32 sm:h-32 rounded-full p-1 bg-gradient-to-tr from-blue-600 to-blue-400 shadow-xl shadow-blue-500/20">
+        <div className="relative mx-auto mb-6 w-28 h-28 sm:w-32 sm:h-32 rounded-full p-1 bg-linear-to-tr from-blue-600 to-blue-400 shadow-xl shadow-blue-500/20">
           <div className="relative w-full h-full rounded-full overflow-hidden bg-card-bg">
             <Image
               src={`${basePath}/alessandro.webp`}
@@ -36,7 +36,7 @@ export default function Hero() {
         </p>
         <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-tight text-foreground">
           Ciao, sono{" "}
-          <span className="bg-gradient-to-r from-blue-600 to-blue-400 dark:from-blue-400 dark:to-blue-300 bg-clip-text text-transparent">
+          <span className="bg-linear-to-r from-blue-600 to-blue-400 dark:from-blue-400 dark:to-blue-300 bg-clip-text text-transparent">
             Alessandro
           </span>
         </h1>
@@ -76,7 +76,7 @@ export default function Hero() {
       </div>
 
       {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2" aria-hidden="true">
+      <div className="mt-10 sm:mt-14" aria-hidden="true">
         <div className="w-6 h-10 rounded-full border-2 border-muted flex justify-center pt-2">
           <div className="w-1 h-2 bg-muted rounded-full" />
         </div>
