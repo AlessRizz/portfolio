@@ -5,21 +5,28 @@ import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import { siteUrl } from "@/lib/site";
 
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const personId = `${siteUrl}/#person`;
+const websiteId = `${siteUrl}/#website`;
+const profilePageId = `${siteUrl}/#profilepage`;
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Person",
-      "@id": "#person",
+      "@id": personId,
       name: "Alessandro Rizzioli",
       jobTitle: "Junior Fullstack Developer",
       description:
         "Junior Fullstack Developer specializzato nello sviluppo web moderno con JavaScript, TypeScript, React, Next.js, Angular, Node.js, PHP, Python, HTML, CSS, Tailwind CSS e Bootstrap.",
-      image: `${basePath}/alessandro.jpg`,
-      email: "mailto:alessandro.rizzioli@tiscali.it",
+      image: `${siteUrl}/alessandro.webp`,
+      url: `${siteUrl}/`,
+      email: "alessandro.rizzioli@tiscali.it",
+      mainEntityOfPage: {
+        "@id": profilePageId,
+      },
       sameAs: [
         "https://github.com/AlessRizz",
         "https://www.linkedin.com/in/alessandro-rizzioli",
@@ -44,13 +51,29 @@ const jsonLd = {
     },
     {
       "@type": "WebSite",
-      "@id": "#website",
+      "@id": websiteId,
+      url: `${siteUrl}/`,
       name: "Alessandro Rizzioli | Junior Fullstack Developer Portfolio",
       description:
         "Portfolio personale di Alessandro Rizzioli — Junior Fullstack Developer.",
       inLanguage: "it-IT",
       author: {
-        "@id": "#person",
+        "@id": personId,
+      },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": profilePageId,
+      url: `${siteUrl}/`,
+      name: "Alessandro Rizzioli | Junior Fullstack Developer",
+      description:
+        "Portfolio di Alessandro Rizzioli — Junior Fullstack Developer specializzato in JavaScript, React, Next.js, Angular, Node.js, PHP e Python.",
+      inLanguage: "it-IT",
+      isPartOf: {
+        "@id": websiteId,
+      },
+      mainEntity: {
+        "@id": personId,
       },
     },
     {
@@ -61,12 +84,17 @@ const jsonLd = {
           "@type": "ListItem",
           position: 1,
           item: {
-            "@type": "WebApplication",
+            "@type": "SoftwareSourceCode",
             name: "EventHub",
             description:
               "Piattaforma full stack per la scoperta, creazione e prenotazione di eventi con React, Node.js, Express, PostgreSQL e autenticazione JWT.",
             url: "https://github.com/AlessRizz/bw2-team2",
-            applicationCategory: "BusinessApplication",
+            codeRepository: "https://github.com/AlessRizz/bw2-team2",
+            programmingLanguage: ["JavaScript", "SQL"],
+            image: `${siteUrl}/projects/eventhub.jpg`,
+            author: {
+              "@id": personId,
+            },
           },
         },
         {
@@ -78,6 +106,10 @@ const jsonLd = {
             description:
               "Sito web ufficiale SPA della cover band pop-rock veronese realizzato con React, Vite, Tailwind CSS e form contatti EmailJS.",
             url: "https://www.smettoquandovoglio.org",
+            image: `${siteUrl}/projects/smettoquandovoglio.webp`,
+            author: {
+              "@id": personId,
+            },
           },
         },
         {
@@ -89,6 +121,10 @@ const jsonLd = {
             description:
               "Portfolio artistico e vetrina SPA delle opere pittoriche e decorazioni su mobili realizzato con React, TypeScript (TSX), Vite e Tailwind CSS.",
             url: "https://faustorizzioli.altervista.org",
+            image: `${siteUrl}/projects/faustorizzioli.webp`,
+            author: {
+              "@id": personId,
+            },
           },
         },
       ],
@@ -115,7 +151,7 @@ export default function Home() {
         }}
       />
       <Navbar />
-      <main id="main-content" className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
         <Hero />
         <About />
         <Skills />

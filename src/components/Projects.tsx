@@ -1,6 +1,5 @@
 import Image from "next/image";
-
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+import { basePath } from "@/lib/site";
 
 const projects = [
   {
@@ -11,6 +10,8 @@ const projects = [
     tags: ["React", "Node.js", "Express", "PostgreSQL", "JWT", "Team Project"],
     link: "https://github.com/AlessRizz/bw2-team2",
     image: `${basePath}/projects/eventhub.jpg`,
+    imageWidth: 1024,
+    imageHeight: 525,
     isTeam: true,
   },
   {
@@ -21,6 +22,8 @@ const projects = [
     tags: ["React", "Vite", "Tailwind CSS", "JavaScript", "EmailJS"],
     link: "https://www.smettoquandovoglio.org",
     image: `${basePath}/projects/smettoquandovoglio.webp`,
+    imageWidth: 800,
+    imageHeight: 420,
     isTeam: false,
   },
   {
@@ -31,6 +34,8 @@ const projects = [
     tags: ["React", "TypeScript", "React Router", "Vite", "Tailwind CSS"],
     link: "https://faustorizzioli.altervista.org",
     image: `${basePath}/projects/faustorizzioli.webp`,
+    imageWidth: 700,
+    imageHeight: 515,
     isTeam: false,
   },
 ];
@@ -63,8 +68,8 @@ export default function Projects() {
                     <Image
                       src={project.image}
                       alt={`Screenshot di anteprima del progetto ${project.title}`}
-                      width={600}
-                      height={338}
+                      width={project.imageWidth}
+                      height={project.imageHeight}
                       loading="lazy"
                       className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
                     />

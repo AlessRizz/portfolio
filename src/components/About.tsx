@@ -1,6 +1,5 @@
 import Image from "next/image";
-
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+import { basePath } from "@/lib/site";
 
 export default function About() {
   return (

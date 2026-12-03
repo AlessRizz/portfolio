@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = localFont({
@@ -16,11 +17,17 @@ const geistMono = localFont({
   display: "swap",
 });
 
+const siteTitle = "Alessandro Rizzioli | Junior Fullstack Developer";
+const siteDescription =
+  "Portfolio di Alessandro Rizzioli — Junior Fullstack Developer specializzato in JavaScript, React, Next.js, Angular, Node.js, PHP e Python.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://alessrizz.github.io"),
-  title: "Alessandro Rizzioli | Junior Fullstack Developer",
-  description:
-    "Portfolio di Alessandro Rizzioli — Junior Fullstack Developer specializzato in JavaScript, React, Next.js, Angular, Node.js, PHP e Python.",
+  metadataBase: new URL(`${siteUrl}/`),
+  alternates: {
+    canonical: "/",
+  },
+  title: siteTitle,
+  description: siteDescription,
   keywords: [
     "Alessandro Rizzioli",
     "Fullstack Developer",
@@ -39,16 +46,15 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Alessandro Rizzioli" }],
   openGraph: {
-    title: "Alessandro Rizzioli | Junior Fullstack Developer",
-    description:
-      "Portfolio di Alessandro Rizzioli — Junior Fullstack Developer specializzato in JavaScript, React, Next.js, Angular, Node.js e PHP.",
-    url: "https://alessrizz.github.io/portfolio/",
+    title: siteTitle,
+    description: siteDescription,
+    url: "/",
     siteName: "Alessandro Rizzioli Portfolio",
     type: "website",
     locale: "it_IT",
     images: [
       {
-        url: "/portfolio/og-image.png",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "Alessandro Rizzioli — Junior Fullstack Developer",
@@ -57,10 +63,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Alessandro Rizzioli | Junior Fullstack Developer",
-    description:
-      "Portfolio di Alessandro Rizzioli — Junior Fullstack Developer specializzato in JavaScript, React, Next.js, Angular, Node.js e PHP.",
-    images: ["/portfolio/og-image.png"],
+    title: siteTitle,
+    description: siteDescription,
+    images: ["/og-image.png"],
   },
 };
 

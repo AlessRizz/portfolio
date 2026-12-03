@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 
 const navLinks = [
   { href: "#hero", label: "Home" },
@@ -13,17 +12,50 @@ const navLinks = [
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+      }
+    };
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (
+        headerRef.current &&
+        event.target instanceof Node &&
+        !headerRef.current.contains(event.target)
+      ) {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("pointerdown", handlePointerDown);
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("pointerdown", handlePointerDown);
+    };
+  }, [isOpen]);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-card-border">
+    <header
+      ref={headerRef}
+      className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-card-border"
+    >
       <nav className="mx-auto max-w-6xl flex items-center justify-between px-6 py-4" aria-label="Navigazione principale">
-        <Link
-          href="/"
-          aria-label="Alessandro Rizzioli - Pagina principale"
+        <a
+          href="#hero"
+          onClick={() => setIsOpen(false)}
+          aria-label="Alessandro Rizzioli - Torna all'inizio"
           className="text-xl font-bold tracking-tight text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 rounded"
         >
           AR<span className="text-blue-600 dark:text-blue-400">.</span>
-        </Link>
+        </a>
 
         {/* Desktop nav */}
         <ul className="hidden md:flex items-center gap-8">

@@ -1,6 +1,5 @@
 import Image from "next/image";
-
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+import { basePath } from "@/lib/site";
 
 export default function Hero() {
   return (
@@ -25,7 +24,7 @@ export default function Hero() {
               alt="Fotografia di Alessandro Rizzioli"
               width={128}
               height={128}
-              priority
+              preload
               className="w-full h-full object-cover object-center"
             />
           </div>

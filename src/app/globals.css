@@ -43,17 +43,7 @@ body {
 
 html {
   scroll-behavior: smooth;
-}
-
-/* Skill card hover - GPU accelerated */
-.skill-card {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  will-change: transform;
-}
-
-.skill-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.15);
+  scroll-padding-top: 4.5rem;
 }
 
 /* Section fade-in - GPU composited */
@@ -70,4 +60,14 @@ html {
 
 .animate-fade-in-up {
   animation: fade-in-up 0.5s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-in-up {
+    animation: none;
+  }
 }

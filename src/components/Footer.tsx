@@ -1,9 +1,11 @@
 export default function Footer() {
+  const currentYear = new Date().getFullYear();
+
   return (
     <footer className="border-t border-card-border py-8 px-6" aria-label="Piè di pagina">
       <div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4">
         <p className="text-sm text-muted">
-          © 2026 Alessandro Rizzioli. Tutti i diritti riservati.
+          © {currentYear} Alessandro Rizzioli. Tutti i diritti riservati.
         </p>
         <div className="flex items-center gap-6">
           <a
