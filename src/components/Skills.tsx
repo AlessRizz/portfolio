@@ -69,11 +69,11 @@ export default function Skills() {
           {skills.map((skill) => (
             <div
               key={skill.name}
-              className="skill-card group flex flex-col items-center justify-center w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-1rem)] md:w-[calc(25%-1.2rem)] lg:w-[130px] flex-grow lg:flex-grow-0 rounded-2xl border border-card-border bg-background p-6 text-center transition-all hover:border-blue-500/40 hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-500/5"
+              className="skill-card group flex flex-col items-center justify-center w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-1rem)] md:w-[calc(25%-1.2rem)] lg:w-32.5 rounded-2xl border border-card-border bg-background p-6 text-center transition-all hover:border-blue-500/40 hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-500/5"
             >
               <div
                 aria-hidden="true"
-                className={`flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br ${skill.color} font-bold text-lg shadow-md group-hover:scale-110 transition-transform duration-300`}
+                className={`flex items-center justify-center w-14 h-14 rounded-2xl bg-linear-to-br ${skill.color} font-bold text-lg shadow-md group-hover:scale-110 transition-transform duration-300`}
               >
                 {skill.icon}
               </div>
