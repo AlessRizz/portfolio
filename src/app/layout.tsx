@@ -67,6 +67,9 @@ export const metadata: Metadata = {
     description: siteDescription,
     images: ["/og-image.png"],
   },
+  verification: {
+    google: "JsrYhf0C4y7eSKnluTLG-Hzz80g1jQh_tWIek9e8L9k",
+  },
 };
 
 const themeInitScript = `
