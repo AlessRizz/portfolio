@@ -8,7 +8,7 @@ export default function About() {
         <h2 id="about-heading" className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground text-center">
           Chi Sono
         </h2>
-        <div className="mt-2 mx-auto w-16 h-1 rounded-full bg-blue-600 dark:bg-blue-400" aria-hidden="true" />
+        <div className="mt-2 mx-auto w-16 h-1 rounded-full bg-accent" aria-hidden="true" />
 
         <div className="mt-12 grid gap-8 md:grid-cols-2 items-center">
           {/* Real Photo with gradient border */}
@@ -17,7 +17,7 @@ export default function About() {
               <div className="relative w-full h-full rounded-2xl overflow-hidden bg-card-bg">
                 <Image
                   src={`${basePath}/alessandro.webp`}
-                  alt="Fotografia di Alessandro Rizzioli, Junior Fullstack Developer"
+                  alt="Fotografia di Alessandro Rizzioli, Junior Full Stack Developer"
                   width={288}
                   height={288}
                   loading="lazy"
@@ -30,7 +30,7 @@ export default function About() {
           <div className="space-y-4 text-muted leading-relaxed">
             <p>
               Sono <strong className="text-foreground">Alessandro Rizzioli</strong>,
-              un Junior Fullstack Developer con la passione per lo sviluppo web
+              un Junior Full Stack Developer con la passione per lo sviluppo web
               e le tecnologie moderne.
             </p>
             <p>

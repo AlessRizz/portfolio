@@ -1,6 +1,6 @@
 # Portfolio — Alessandro Rizzioli
 
-Portfolio personale di **Alessandro Rizzioli** (Junior Fullstack Developer), realizzato con **Next.js 16**, **React 19**, **TypeScript** e **Tailwind CSS 4** con export statico per **GitHub Pages**.
+Portfolio personale di **Alessandro Rizzioli** (Junior Full Stack Developer), realizzato con **Next.js 16**, **React 19**, **TypeScript** e **Tailwind CSS 4** con export statico per **GitHub Pages**.
 
 ## Stack Tecnologico
 

@@ -17,9 +17,9 @@ const geistMono = localFont({
   display: "swap",
 });
 
-const siteTitle = "Alessandro Rizzioli | Junior Fullstack Developer";
+const siteTitle = "Alessandro Rizzioli | Junior Full Stack Developer";
 const siteDescription =
-  "Portfolio di Alessandro Rizzioli — Junior Fullstack Developer specializzato in JavaScript, React, Next.js, Angular, Node.js, PHP e Python.";
+  "Portfolio di Alessandro Rizzioli — Junior Full Stack Developer specializzato in JavaScript, React, Next.js, Angular, Node.js, PHP e Python.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(`${siteUrl}/`),
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   description: siteDescription,
   keywords: [
     "Alessandro Rizzioli",
-    "Fullstack Developer",
+    "Full Stack Developer",
     "JavaScript",
     "React",
     "Next.js",
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Alessandro Rizzioli — Junior Fullstack Developer",
+        alt: "Alessandro Rizzioli — Junior Full Stack Developer",
       },
     ],
   },

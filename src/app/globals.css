@@ -9,6 +9,11 @@
   --card-bg: #f8fafc;
   --card-border: #e2e8f0;
   --muted: #475569;
+  --btn-primary: #1d4ed8;
+  --btn-primary-hover: #1e40af;
+  --tag-bg: #eff6ff;
+  --tag-text: #1e40af;
+  --tag-border: rgb(191 219 254 / 0.8);
 }
 
 @theme inline {
@@ -19,6 +24,11 @@
   --color-card-bg: var(--card-bg);
   --color-card-border: var(--card-border);
   --color-muted: var(--muted);
+  --color-btn-primary: var(--btn-primary);
+  --color-btn-primary-hover: var(--btn-primary-hover);
+  --color-tag-bg: var(--tag-bg);
+  --color-tag-text: var(--tag-text);
+  --color-tag-border: var(--tag-border);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -31,6 +41,11 @@
   --card-bg: #18181b;
   --card-border: #27272a;
   --muted: #a1a1aa;
+  --btn-primary: #2563eb;
+  --btn-primary-hover: #3b82f6;
+  --tag-bg: rgb(23 37 84 / 0.7);
+  --tag-text: #bfdbfe;
+  --tag-border: rgb(30 64 175 / 0.6);
 }
 
 body {

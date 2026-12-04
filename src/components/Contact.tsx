@@ -5,7 +5,7 @@ export default function Contact() {
         <h2 id="contact-heading" className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
           Contattami
         </h2>
-        <div className="mt-2 mx-auto w-16 h-1 rounded-full bg-blue-600 dark:bg-blue-400" aria-hidden="true" />
+        <div className="mt-2 mx-auto w-16 h-1 rounded-full bg-accent" aria-hidden="true" />
 
         <p className="mt-6 text-muted leading-relaxed">
           Hai un progetto in mente o vuoi semplicemente fare due chiacchiere?
@@ -16,7 +16,7 @@ export default function Contact() {
           <a
             href="mailto:alessandro.rizzioli@tiscali.it"
             aria-label="Invia un'email ad Alessandro Rizzioli"
-            className="inline-flex items-center gap-2 rounded-full bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 px-8 py-3.5 text-sm font-semibold text-white shadow-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+            className="inline-flex items-center gap-2 rounded-full bg-btn-primary hover:bg-btn-primary-hover px-8 py-3.5 text-sm font-semibold text-white shadow-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"

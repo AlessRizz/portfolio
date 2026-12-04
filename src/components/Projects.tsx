@@ -50,7 +50,7 @@ export default function Projects() {
         >
           Progetti
         </h2>
-        <div className="mt-2 mx-auto w-16 h-1 rounded-full bg-blue-600 dark:bg-blue-400" aria-hidden="true" />
+        <div className="mt-2 mx-auto w-16 h-1 rounded-full bg-accent" aria-hidden="true" />
 
         <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((project) => (
@@ -115,7 +115,7 @@ export default function Projects() {
                     </span>
                   </div>
 
-                  <p className="text-xs font-mono uppercase tracking-wider text-blue-700 dark:text-blue-400 mb-1 font-semibold">
+                  <p className="text-xs font-mono uppercase tracking-wider text-accent mb-1 font-semibold">
                     {project.subtitle}
                   </p>
                   <h3 className="text-lg font-bold text-foreground group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
@@ -130,7 +130,7 @@ export default function Projects() {
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="inline-block rounded-full bg-blue-50 text-blue-800 border border-blue-200/80 dark:bg-blue-950/70 dark:text-blue-200 dark:border-blue-800/60 px-2.5 py-1 text-xs font-semibold"
+                      className="inline-block rounded-full bg-tag-bg text-tag-text border border-tag-border px-2.5 py-1 text-xs font-semibold"
                     >
                       {tag}
                     </span>

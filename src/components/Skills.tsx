@@ -33,7 +33,7 @@ export default function Skills() {
         <h2 id="skills-heading" className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground text-center">
           Competenze
         </h2>
-        <div className="mt-2 mx-auto w-16 h-1 rounded-full bg-blue-600 dark:bg-blue-400" aria-hidden="true" />
+        <div className="mt-2 mx-auto w-16 h-1 rounded-full bg-accent" aria-hidden="true" />
 
         <div className="mt-12 flex flex-wrap justify-center gap-4 sm:gap-6">
           {skills.map(({ name, Icon }) => (

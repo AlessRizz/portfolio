@@ -30,12 +30,12 @@ export default function Hero() {
           </div>
         </div>
 
-        <p className="text-sm font-mono uppercase tracking-widest text-blue-700 dark:text-blue-400 mb-3 font-semibold">
-          Junior Fullstack Developer
+        <p className="text-sm font-mono uppercase tracking-widest text-accent mb-3 font-semibold">
+          Junior Full Stack Developer
         </p>
         <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-tight text-foreground">
           Ciao, sono{" "}
-          <span className="bg-linear-to-r from-blue-600 to-blue-400 dark:from-blue-400 dark:to-blue-300 bg-clip-text text-transparent">
+          <span className="bg-linear-to-r from-accent to-accent-light bg-clip-text text-transparent">
             Alessandro
           </span>
         </h1>
@@ -46,7 +46,7 @@ export default function Hero() {
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
           <a
             href="#projects"
-            className="inline-flex items-center gap-2 rounded-full bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500 px-8 py-3.5 text-sm font-semibold text-white shadow-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+            className="inline-flex items-center gap-2 rounded-full bg-btn-primary hover:bg-btn-primary-hover px-8 py-3.5 text-sm font-semibold text-white shadow-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
           >
             Vedi i miei progetti
             <svg

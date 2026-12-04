@@ -18,9 +18,9 @@ const jsonLd = {
       "@type": "Person",
       "@id": personId,
       name: "Alessandro Rizzioli",
-      jobTitle: "Junior Fullstack Developer",
+      jobTitle: "Junior Full Stack Developer",
       description:
-        "Junior Fullstack Developer specializzato nello sviluppo web moderno con JavaScript, TypeScript, React, Next.js, Angular, Node.js, PHP, Python, HTML, CSS, Tailwind CSS e Bootstrap.",
+        "Junior Full Stack Developer specializzato nello sviluppo web moderno con JavaScript, TypeScript, React, Next.js, Angular, Node.js, PHP, Python, HTML, CSS, Tailwind CSS e Bootstrap.",
       image: `${siteUrl}/alessandro.webp`,
       url: `${siteUrl}/`,
       email: "alessandro.rizzioli@tiscali.it",
@@ -46,16 +46,16 @@ const jsonLd = {
         "Bootstrap",
         "PostgreSQL",
         "REST API",
-        "Fullstack Development",
+        "Full Stack Development",
       ],
     },
     {
       "@type": "WebSite",
       "@id": websiteId,
       url: `${siteUrl}/`,
-      name: "Alessandro Rizzioli | Junior Fullstack Developer Portfolio",
+      name: "Alessandro Rizzioli | Junior Full Stack Developer Portfolio",
       description:
-        "Portfolio personale di Alessandro Rizzioli — Junior Fullstack Developer.",
+        "Portfolio personale di Alessandro Rizzioli — Junior Full Stack Developer.",
       inLanguage: "it-IT",
       author: {
         "@id": personId,
@@ -65,9 +65,9 @@ const jsonLd = {
       "@type": "ProfilePage",
       "@id": profilePageId,
       url: `${siteUrl}/`,
-      name: "Alessandro Rizzioli | Junior Fullstack Developer",
+      name: "Alessandro Rizzioli | Junior Full Stack Developer",
       description:
-        "Portfolio di Alessandro Rizzioli — Junior Fullstack Developer specializzato in JavaScript, React, Next.js, Angular, Node.js, PHP e Python.",
+        "Portfolio di Alessandro Rizzioli — Junior Full Stack Developer specializzato in JavaScript, React, Next.js, Angular, Node.js, PHP e Python.",
       inLanguage: "it-IT",
       isPartOf: {
         "@id": websiteId,
