@@ -17,9 +17,9 @@ const geistMono = localFont({
   display: "swap",
 });
 
-const siteTitle = "Alessandro Rizzioli | Junior Full Stack Developer";
+const siteTitle = "Alessandro Rizzioli | Junior Full Stack Developer — Verona";
 const siteDescription =
-  "Portfolio di Alessandro Rizzioli — Junior Full Stack Developer specializzato in JavaScript, React, Next.js, Angular, Node.js, PHP e Python.";
+  "Alessandro Rizzioli, Junior Full Stack Developer in provincia di Verona e da remoto. Applicazioni web con React, Next.js, Angular, Node.js, PHP e Python.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(`${siteUrl}/`),
@@ -31,6 +31,11 @@ export const metadata: Metadata = {
   keywords: [
     "Alessandro Rizzioli",
     "Full Stack Developer",
+    "Full Stack Developer Verona",
+    "Sviluppatore Web Verona",
+    "Sviluppatore Web Provincia di Verona",
+    "Web Developer Veneto",
+    "Sviluppatore Full Stack Remoto",
     "JavaScript",
     "React",
     "Next.js",
@@ -57,7 +62,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Alessandro Rizzioli — Junior Full Stack Developer",
+        alt: "Alessandro Rizzioli — Junior Full Stack Developer in provincia di Verona",
       },
     ],
   },

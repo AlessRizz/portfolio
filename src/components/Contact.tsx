@@ -9,7 +9,8 @@ export default function Contact() {
 
         <p className="mt-6 text-muted leading-relaxed">
           Hai un progetto in mente o vuoi semplicemente fare due chiacchiere?
-          Scrivimi! Sono sempre aperto a nuove opportunità e collaborazioni.
+          Scrivimi! Sono disponibile per collaborazioni in provincia di Verona,
+          in Veneto e da remoto.
         </p>
 
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">

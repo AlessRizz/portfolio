@@ -30,8 +30,10 @@ export default function About() {
           <div className="space-y-4 text-muted leading-relaxed">
             <p>
               Sono <strong className="text-foreground">Alessandro Rizzioli</strong>,
-              un Junior Full Stack Developer con la passione per lo sviluppo web
-              e le tecnologie moderne.
+              un Junior Full Stack Developer attivo in{" "}
+              <strong className="text-foreground">provincia di Verona</strong> e disponibile
+              per collaborazioni in tutto il Veneto e da remoto, con la passione per lo sviluppo
+              web e le tecnologie moderne.
             </p>
             <p>
               Mi dedico alla creazione di applicazioni web complete, dal frontend

@@ -20,10 +20,20 @@ const jsonLd = {
       name: "Alessandro Rizzioli",
       jobTitle: "Junior Full Stack Developer",
       description:
-        "Junior Full Stack Developer specializzato nello sviluppo web moderno con JavaScript, TypeScript, React, Next.js, Angular, Node.js, PHP, Python, HTML, CSS, Tailwind CSS e Bootstrap.",
+        "Junior Full Stack Developer attivo in provincia di Verona, in Veneto e da remoto, specializzato nello sviluppo web moderno con JavaScript, TypeScript, React, Next.js, Angular, Node.js, PHP, Python, HTML, CSS, Tailwind CSS e Bootstrap.",
       image: `${siteUrl}/alessandro.webp`,
       url: `${siteUrl}/`,
       email: "alessandro.rizzioli@tiscali.it",
+      workLocation: {
+        "@type": "Place",
+        name: "Provincia di Verona, Veneto",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Verona",
+          addressRegion: "Veneto",
+          addressCountry: "IT",
+        },
+      },
       mainEntityOfPage: {
         "@id": profilePageId,
       },
@@ -55,7 +65,7 @@ const jsonLd = {
       url: `${siteUrl}/`,
       name: "Alessandro Rizzioli | Junior Full Stack Developer Portfolio",
       description:
-        "Portfolio personale di Alessandro Rizzioli — Junior Full Stack Developer.",
+        "Portfolio personale di Alessandro Rizzioli — Junior Full Stack Developer in provincia di Verona e da remoto.",
       inLanguage: "it-IT",
       author: {
         "@id": personId,
@@ -65,9 +75,9 @@ const jsonLd = {
       "@type": "ProfilePage",
       "@id": profilePageId,
       url: `${siteUrl}/`,
-      name: "Alessandro Rizzioli | Junior Full Stack Developer",
+      name: "Alessandro Rizzioli | Junior Full Stack Developer — Verona",
       description:
-        "Portfolio di Alessandro Rizzioli — Junior Full Stack Developer specializzato in JavaScript, React, Next.js, Angular, Node.js, PHP e Python.",
+        "Portfolio di Alessandro Rizzioli — Junior Full Stack Developer in provincia di Verona, in Veneto e da remoto, specializzato in JavaScript, React, Next.js, Angular, Node.js, PHP e Python.",
       inLanguage: "it-IT",
       isPartOf: {
         "@id": websiteId,
