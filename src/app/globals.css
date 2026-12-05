@@ -2,12 +2,12 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
+  --background: #f1f5f9;
   --foreground: #0f172a;
   --accent: #1d4ed8;
   --accent-light: #2563eb;
   --card-bg: #f8fafc;
-  --card-border: #e2e8f0;
+  --card-border: #cbd5e1;
   --muted: #475569;
   --btn-primary: #1d4ed8;
   --btn-primary-hover: #1e40af;
