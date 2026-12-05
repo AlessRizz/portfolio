@@ -28,6 +28,7 @@ export const metadata: Metadata = {
   },
   title: siteTitle,
   description: siteDescription,
+  referrer: "strict-origin-when-cross-origin",
   keywords: [
     "Alessandro Rizzioli",
     "Full Stack Developer",
@@ -59,7 +60,7 @@ export const metadata: Metadata = {
     locale: "it_IT",
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "Alessandro Rizzioli — Junior Full Stack Developer in provincia di Verona",
@@ -70,7 +71,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteTitle,
     description: siteDescription,
-    images: ["/og-image.png"],
+    images: ["/og-image.jpg"],
   },
   verification: {
     google: "JsrYhf0C4y7eSKnluTLG-Hzz80g1jQh_tWIek9e8L9k",

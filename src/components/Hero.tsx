@@ -22,6 +22,7 @@ export default function Hero() {
             <Image
               src={`${basePath}/alessandro.webp`}
               alt="Fotografia di Alessandro Rizzioli"
+              title="Alessandro Rizzioli — Junior Full Stack Developer"
               width={128}
               height={128}
               preload

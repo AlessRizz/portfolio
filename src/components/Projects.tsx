@@ -68,6 +68,7 @@ export default function Projects() {
                     <Image
                       src={project.image}
                       alt={`Screenshot di anteprima del progetto ${project.title}`}
+                      title={`Anteprima del progetto ${project.title}`}
                       width={project.imageWidth}
                       height={project.imageHeight}
                       loading="lazy"
