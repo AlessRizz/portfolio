@@ -137,6 +137,11 @@ export default function Navbar() {
     setIsOpen(false);
   };
 
+  const handleHomeClick = () => {
+    closeMenu();
+    window.scrollTo({ top: 0 });
+  };
+
   const handleHamburgerClick = () => {
     // Native popoverTarget handles toggle when supported; fallback only for older browsers
     if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
@@ -152,7 +157,8 @@ export default function Navbar() {
       >
         <Link
           href="/"
-          onClick={closeMenu}
+          scroll={false}
+          onClick={handleHomeClick}
           aria-label="Alessandro Rizzioli - Torna all'inizio"
           className="text-xl font-bold tracking-tight text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded"
         >
@@ -184,8 +190,9 @@ export default function Navbar() {
                   {link.href === "/" ? (
                     <Link
                       href="/"
+                      scroll={false}
                       aria-current={isActive ? "page" : undefined}
-                      onClick={closeMenu}
+                      onClick={handleHomeClick}
                       className={`${baseClass} ${stateClass}`}
                     >
                       {link.label}
