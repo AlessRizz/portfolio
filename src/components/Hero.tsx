@@ -21,11 +21,11 @@ export default function Hero() {
           <div className="relative w-full h-full rounded-full overflow-hidden bg-card-bg">
             <Image
               src={`${basePath}/alessandro.webp`}
-              alt="Fotografia di Alessandro Rizzioli"
-              title="Alessandro Rizzioli — Junior Full Stack Developer"
+              alt="Alessandro Rizzioli"
               width={128}
               height={128}
               preload
+              fetchPriority="high"
               className="w-full h-full object-cover object-center"
             />
           </div>
@@ -36,7 +36,7 @@ export default function Hero() {
         </p>
         <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-tight text-foreground">
           Ciao, sono{" "}
-          <span className="bg-linear-to-r from-accent to-accent-light bg-clip-text text-transparent">
+          <span className="bg-linear-to-r from-accent to-accent-light bg-clip-text text-transparent forced-colors:bg-none forced-colors:text-[CanvasText]">
             Alessandro
           </span>
         </h1>
@@ -47,7 +47,7 @@ export default function Hero() {
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
           <a
             href="#projects"
-            className="inline-flex items-center gap-2 rounded-full bg-btn-primary hover:bg-btn-primary-hover px-8 py-3.5 text-sm font-semibold text-white shadow-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+            className="inline-flex items-center gap-2 rounded-full bg-btn-primary hover:bg-btn-primary-hover px-8 py-3.5 text-sm font-semibold text-white shadow-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             Vedi i miei progetti
             <svg
@@ -68,7 +68,7 @@ export default function Hero() {
           </a>
           <a
             href="#contact"
-            className="inline-flex items-center rounded-full border border-card-border px-8 py-3.5 text-sm font-semibold text-foreground hover:bg-card-bg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+            className="inline-flex items-center rounded-full border border-card-border px-8 py-3.5 text-sm font-semibold text-foreground hover:bg-card-bg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             Contattami
           </a>

@@ -17,8 +17,7 @@ export default function About() {
               <div className="relative w-full h-full rounded-2xl overflow-hidden bg-card-bg">
                 <Image
                   src={`${basePath}/alessandro.webp`}
-                  alt="Fotografia di Alessandro Rizzioli, Junior Full Stack Developer"
-                  title="Alessandro Rizzioli — Junior Full Stack Developer"
+                  alt="Alessandro Rizzioli, Junior Full Stack Developer"
                   width={288}
                   height={288}
                   loading="lazy"

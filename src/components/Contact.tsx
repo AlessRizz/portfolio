@@ -17,7 +17,7 @@ export default function Contact() {
           <a
             href="mailto:alessandro.rizzioli@tiscali.it"
             aria-label="Invia un'email ad Alessandro Rizzioli"
-            className="inline-flex items-center gap-2 rounded-full bg-btn-primary hover:bg-btn-primary-hover px-8 py-3.5 text-sm font-semibold text-white shadow-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+            className="inline-flex items-center gap-2 rounded-full bg-btn-primary hover:bg-btn-primary-hover px-8 py-3.5 text-sm font-semibold text-white shadow-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -41,7 +41,7 @@ export default function Contact() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Profilo GitHub di Alessandro Rizzioli (si apre in una nuova scheda)"
-            className="inline-flex items-center gap-2 rounded-full border border-card-border px-8 py-3.5 text-sm font-semibold text-foreground hover:bg-card-bg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+            className="inline-flex items-center gap-2 rounded-full border border-card-border px-8 py-3.5 text-sm font-semibold text-foreground hover:bg-card-bg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -59,7 +59,7 @@ export default function Contact() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Profilo LinkedIn di Alessandro Rizzioli (si apre in una nuova scheda)"
-            className="inline-flex items-center gap-2 rounded-full border border-card-border px-8 py-3.5 text-sm font-semibold text-foreground hover:bg-card-bg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+            className="inline-flex items-center gap-2 rounded-full border border-card-border px-8 py-3.5 text-sm font-semibold text-foreground hover:bg-card-bg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"

@@ -35,11 +35,11 @@ export default function Skills() {
         </h2>
         <div className="mt-2 mx-auto w-16 h-1 rounded-full bg-accent" aria-hidden="true" />
 
-        <div className="mt-12 flex flex-wrap justify-center gap-4 sm:gap-6">
+        <ul className="mt-12 flex flex-wrap justify-center gap-4 sm:gap-6">
           {skills.map(({ name, Icon }) => (
-            <div
+            <li
               key={name}
-              className="group flex flex-col items-center justify-center w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-1rem)] md:w-[calc(25%-1.2rem)] lg:w-32.5 rounded-2xl border border-card-border bg-background p-6 text-center will-change-transform transition-all duration-200 hover:border-blue-500/40 hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-500/5"
+              className="group flex flex-col items-center justify-center w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-1rem)] md:w-[calc(25%-1.2rem)] lg:w-32.5 rounded-2xl border border-card-border bg-background p-6 text-center transition-all duration-200 hover:border-accent hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-500/5"
             >
               <div
                 aria-hidden="true"
@@ -47,12 +47,12 @@ export default function Skills() {
               >
                 <Icon />
               </div>
-              <h3 className="mt-4 text-base font-semibold text-foreground group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+              <span className="mt-4 text-base font-semibold text-foreground group-hover:text-accent transition-colors">
                 {name}
-              </h3>
-            </div>
+              </span>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

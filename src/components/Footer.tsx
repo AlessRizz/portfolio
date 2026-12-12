@@ -1,5 +1,13 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
+  const [currentYear, setCurrentYear] = useState(2026);
+
+  useEffect(() => {
+    setCurrentYear(new Date().getFullYear());
+  }, []);
 
   return (
     <footer className="border-t border-card-border py-8 px-6" aria-label="Piè di pagina">
@@ -7,13 +15,13 @@ export default function Footer() {
         <p className="text-sm text-muted">
           © {currentYear} Alessandro Rizzioli. Tutti i diritti riservati.
         </p>
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-4">
           <a
             href="https://github.com/AlessRizz"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Profilo GitHub di Alessandro Rizzioli (si apre in una nuova scheda)"
-            className="text-sm text-muted hover:text-foreground transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded px-1"
+            className="inline-flex items-center min-h-9 px-2 py-1.5 text-sm text-muted hover:text-foreground transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded"
           >
             GitHub
           </a>
@@ -22,14 +30,14 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Profilo LinkedIn di Alessandro Rizzioli (si apre in una nuova scheda)"
-            className="text-sm text-muted hover:text-foreground transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded px-1"
+            className="inline-flex items-center min-h-9 px-2 py-1.5 text-sm text-muted hover:text-foreground transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded"
           >
             LinkedIn
           </a>
           <a
             href="mailto:alessandro.rizzioli@tiscali.it"
             aria-label="Invia un'email ad Alessandro Rizzioli"
-            className="text-sm text-muted hover:text-foreground transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded px-1"
+            className="inline-flex items-center min-h-9 px-2 py-1.5 text-sm text-muted hover:text-foreground transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded"
           >
             Email
           </a>

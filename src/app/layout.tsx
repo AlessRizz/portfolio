@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
@@ -78,14 +78,17 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  colorScheme: "light dark",
+};
+
 const themeInitScript = `
 (function() {
   try {
-    var theme = localStorage.getItem('theme');
-    if (theme === 'light') {
-      document.documentElement.classList.remove('dark');
-    } else {
-      document.documentElement.classList.add('dark');
+    var stored = localStorage.getItem('color-scheme') || localStorage.getItem('theme');
+    if (stored === 'light' || stored === 'dark') {
+      var meta = document.querySelector('meta[name="color-scheme"]');
+      if (meta) meta.content = stored;
     }
   } catch (e) {}
 })();
@@ -96,7 +99,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="it"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
