@@ -39,11 +39,11 @@ export default function Skills() {
           {skills.map(({ name, Icon }) => (
             <li
               key={name}
-              className="group flex flex-col items-center justify-center w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-1rem)] md:w-[calc(25%-1.2rem)] lg:w-32.5 rounded-2xl border border-card-border bg-background p-6 text-center transition-all duration-200 hover:border-accent hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-500/5"
+              className="group flex flex-col items-center justify-center w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-1rem)] md:w-[calc(25%-1.2rem)] lg:w-auto lg:min-w-32.5 rounded-2xl border border-card-border bg-background p-6 text-center transition-[transform,border-color,box-shadow] duration-200 hover:border-accent hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-500/5 motion-reduce:transition-[border-color,box-shadow] motion-reduce:hover:translate-y-0"
             >
               <div
                 aria-hidden="true"
-                className="flex items-center justify-center w-14 h-14 rounded-2xl bg-card-bg border border-card-border/80 shadow-sm group-hover:scale-110 transition-transform duration-300"
+                className="flex items-center justify-center w-14 h-14 rounded-2xl bg-card-bg border border-card-border/80 shadow-sm group-hover:scale-110 transition-transform duration-300 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
               >
                 <Icon />
               </div>

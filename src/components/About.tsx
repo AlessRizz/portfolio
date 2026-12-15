@@ -21,7 +21,7 @@ export default function About() {
                   width={288}
                   height={288}
                   loading="lazy"
-                  className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-500 motion-reduce:transition-none motion-reduce:hover:scale-100"
                 />
               </div>
             </div>

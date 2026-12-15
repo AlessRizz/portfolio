@@ -1,7 +1,34 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+
+const DESKTOP_MEDIA_QUERY = "(min-width: 768px)";
+
+function subscribeDesktopMedia(callback: () => void) {
+  const mq = window.matchMedia(DESKTOP_MEDIA_QUERY);
+  mq.addEventListener("change", callback);
+  return () => mq.removeEventListener("change", callback);
+}
+
+function getIsDesktopSnapshot() {
+  return window.matchMedia(DESKTOP_MEDIA_QUERY).matches;
+}
+
+function getIsDesktopServerSnapshot() {
+  return false;
+}
+
+function hideMenuPopover(menu: HTMLUListElement | null) {
+  if (!menu || typeof menu.hidePopover !== "function") return;
+  try {
+    if (menu.matches(":popover-open")) {
+      menu.hidePopover();
+    }
+  } catch {
+    // ignore if not in popover state
+  }
+}
 
 const navLinks = [
   { href: "/", sectionId: "hero", label: "Home" },
@@ -30,6 +57,11 @@ function getRenderedScheme(): "light" | "dark" {
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
+  const isDesktop = useSyncExternalStore(
+    subscribeDesktopMedia,
+    getIsDesktopSnapshot,
+    getIsDesktopServerSnapshot
+  );
   const menuRef = useRef<HTMLUListElement>(null);
 
   const toggleTheme = () => {
@@ -74,26 +106,14 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    const menu = menuRef.current;
-    if (!menu) return;
+    const mq = window.matchMedia(DESKTOP_MEDIA_QUERY);
 
-    const mq = window.matchMedia("(min-width: 768px)");
-
-    const syncLayout = (isDesktop: boolean) => {
-      if (isDesktop) {
-        if (typeof menu.hidePopover === "function" && menu.matches(":popover-open")) {
-          menu.hidePopover();
-        }
-        menu.removeAttribute("popover");
-        setIsOpen(false);
-      } else {
-        menu.setAttribute("popover", "auto");
-      }
+    const handleChange = (event: MediaQueryListEvent) => {
+      if (!event.matches) return;
+      hideMenuPopover(menuRef.current);
+      setIsOpen(false);
     };
 
-    syncLayout(mq.matches);
-
-    const handleChange = (event: MediaQueryListEvent) => syncLayout(event.matches);
     mq.addEventListener("change", handleChange);
     return () => mq.removeEventListener("change", handleChange);
   }, []);
@@ -124,16 +144,7 @@ export default function Navbar() {
   }, []);
 
   const closeMenu = () => {
-    const menu = menuRef.current;
-    if (menu && typeof menu.hidePopover === "function") {
-      try {
-        if (menu.matches(":popover-open")) {
-          menu.hidePopover();
-        }
-      } catch {
-        // ignore if not in popover state
-      }
-    }
+    hideMenuPopover(menuRef.current);
     setIsOpen(false);
   };
 
@@ -169,13 +180,13 @@ export default function Navbar() {
           <ul
             ref={menuRef}
             id="mobile-menu"
-            popover="auto"
+            popover={isDesktop ? undefined : "auto"}
             data-open={isOpen || undefined}
             onToggle={(event) => {
               const nativeEvent = event.nativeEvent as ToggleEvent;
               setIsOpen(nativeEvent.newState === "open");
             }}
-            className="hidden max-md:[&:popover-open]:flex max-md:data-[open=true]:flex md:flex m-0 max-md:fixed max-md:top-18 max-md:right-4 max-md:left-auto max-md:w-[min(80dvw,18rem)] max-md:max-h-[calc(100dvh-5.5rem)] max-md:overflow-auto max-md:flex-col max-md:items-stretch max-md:gap-1 max-md:rounded-2xl max-md:border max-md:border-card-border max-md:bg-background/95 max-md:text-foreground max-md:backdrop-blur-md max-md:p-3 max-md:shadow-2xl md:static md:flex-row md:items-center md:gap-8 md:border-0 md:bg-transparent md:p-0 md:shadow-none md:overflow-visible"
+            className="hidden max-md:[&:popover-open]:flex max-md:data-[open=true]:flex md:flex m-0 max-md:fixed max-md:top-18 max-md:end-4 max-md:start-auto max-md:w-[min(80dvw,18rem)] max-md:max-h-[calc(100dvh-5.5rem)] max-md:overflow-auto max-md:flex-col max-md:items-stretch max-md:gap-1 max-md:rounded-2xl max-md:border max-md:border-card-border max-md:bg-background/95 max-md:text-foreground max-md:backdrop-blur-md max-md:p-3 max-md:shadow-2xl md:static md:flex-row md:items-center md:gap-8 md:border-0 md:bg-transparent md:p-0 md:shadow-none md:overflow-visible"
           >
             {navLinks.map((link) => {
               const isActive = activeSection === link.sectionId;
@@ -270,15 +281,15 @@ export default function Navbar() {
           >
             <span
               aria-hidden="true"
-              className={`block h-0.5 w-6 bg-foreground transition-transform ${isOpen ? "rotate-45 translate-y-2" : ""}`}
+              className={`block h-0.5 w-6 bg-foreground transition-transform motion-reduce:transition-none ${isOpen ? "rotate-45 translate-y-2" : ""}`}
             />
             <span
               aria-hidden="true"
-              className={`block h-0.5 w-6 bg-foreground transition-opacity ${isOpen ? "opacity-0" : ""}`}
+              className={`block h-0.5 w-6 bg-foreground transition-opacity motion-reduce:transition-none ${isOpen ? "opacity-0" : ""}`}
             />
             <span
               aria-hidden="true"
-              className={`block h-0.5 w-6 bg-foreground transition-transform ${isOpen ? "-rotate-45 -translate-y-2" : ""}`}
+              className={`block h-0.5 w-6 bg-foreground transition-transform motion-reduce:transition-none ${isOpen ? "-rotate-45 -translate-y-2" : ""}`}
             />
           </button>
         </div>

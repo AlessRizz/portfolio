@@ -16,7 +16,6 @@ export default function Contact() {
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
           <a
             href="mailto:alessandro.rizzioli@tiscali.it"
-            aria-label="Invia un'email ad Alessandro Rizzioli"
             className="inline-flex items-center gap-2 rounded-full bg-btn-primary hover:bg-btn-primary-hover px-8 py-3.5 text-sm font-semibold text-white shadow-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <svg
@@ -35,6 +34,7 @@ export default function Contact() {
               />
             </svg>
             Scrivimi una email
+            <span className="sr-only"> ad Alessandro Rizzioli</span>
           </a>
           <a
             href="https://github.com/AlessRizz"
