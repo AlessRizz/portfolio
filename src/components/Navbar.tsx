@@ -240,7 +240,7 @@ export default function Navbar() {
               const nativeEvent = event.nativeEvent as ToggleEvent;
               setIsOpen(nativeEvent.newState === "open");
             }}
-            className="hidden max-md:[&:popover-open]:flex max-md:data-[open=true]:flex md:flex m-0 max-md:fixed max-md:not-supports-[top:anchor(bottom)]:top-18 max-md:supports-[top:anchor(bottom)]:[top:calc(anchor(--menu-button_bottom)+0.5rem)] max-md:end-4 max-md:start-auto max-md:w-[min(80dvw,18rem)] max-md:max-h-[calc(100dvh-5.5rem)] max-md:overflow-auto max-md:flex-col max-md:items-stretch max-md:gap-1 max-md:rounded-2xl max-md:border max-md:border-card-border max-md:bg-background/95 max-md:text-foreground max-md:backdrop-blur-md max-md:p-3 max-md:shadow-2xl md:static md:flex-row md:items-center md:gap-8 md:border-0 md:bg-transparent md:p-0 md:shadow-none md:overflow-visible"
+            className="hidden max-md:[&:popover-open]:flex max-md:data-[open=true]:flex md:flex m-0 max-md:fixed max-md:not-supports-[top:anchor(bottom)]:top-18 max-md:supports-[top:anchor(bottom)]:top-[calc(anchor(--menu-button_bottom)+0.5rem)] max-md:inset-e-4 max-md:inset-s-auto max-md:w-[min(80dvw,18rem)] max-md:max-h-[calc(100dvh-5.5rem)] max-md:overflow-auto max-md:flex-col max-md:items-stretch max-md:gap-1 max-md:rounded-2xl max-md:border max-md:border-card-border max-md:bg-background/95 max-md:text-foreground max-md:backdrop-blur-md max-md:p-3 max-md:shadow-2xl md:static md:flex-row md:items-center md:gap-8 md:border-0 md:bg-transparent md:p-0 md:shadow-none md:overflow-visible"
           >
             {navLinks.map((link) => {
               const isActive = activeSection === link.sectionId;
