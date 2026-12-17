@@ -5,8 +5,9 @@ export default function Hero() {
   return (
     <section
       id="hero"
+      tabIndex={-1}
       aria-label="Presentazione principale"
-      className="relative flex flex-col items-center justify-center min-h-dvh px-6 pt-28 pb-16 text-center overflow-hidden"
+      className="relative flex flex-col items-center justify-center min-h-dvh px-6 pt-28 pb-16 text-center overflow-hidden focus:outline-none"
     >
       {/* Background ambient lighting - purely GPU-composited, zero repaint */}
       <div className="absolute inset-0 -z-10 pointer-events-none" aria-hidden="true">

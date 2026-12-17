@@ -28,14 +28,14 @@ const skills = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-24 px-6 bg-card-bg/50" aria-labelledby="skills-heading">
+    <section id="skills" tabIndex={-1} className="py-24 px-6 bg-card-bg/50 focus:outline-none" aria-labelledby="skills-heading">
       <div className="mx-auto max-w-5xl">
         <h2 id="skills-heading" className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground text-center">
           Competenze
         </h2>
         <div className="mt-2 mx-auto w-16 h-1 rounded-full bg-accent" aria-hidden="true" />
 
-        <ul className="mt-12 flex flex-wrap justify-center gap-4 sm:gap-6">
+        <ul role="list" className="mt-12 flex flex-wrap justify-center gap-4 sm:gap-6">
           {skills.map(({ name, Icon }) => (
             <li
               key={name}

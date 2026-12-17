@@ -3,7 +3,7 @@ import { basePath } from "@/lib/site";
 
 export default function About() {
   return (
-    <section id="about" className="py-24 px-6" aria-labelledby="about-heading">
+    <section id="about" tabIndex={-1} className="py-24 px-6 focus:outline-none" aria-labelledby="about-heading">
       <div className="mx-auto max-w-4xl">
         <h2 id="about-heading" className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground text-center">
           Chi Sono

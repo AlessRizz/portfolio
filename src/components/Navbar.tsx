@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 
 const DESKTOP_MEDIA_QUERY = "(min-width: 768px)";
 
@@ -63,6 +63,34 @@ export default function Navbar() {
     getIsDesktopServerSnapshot
   );
   const menuRef = useRef<HTMLUListElement>(null);
+  const hamburgerRef = useRef<HTMLButtonElement>(null);
+  const effectiveIsOpen = !isDesktop && isOpen;
+
+  // Re-apply stored color scheme after React dev Strict Mode remounts <head>
+  useLayoutEffect(() => {
+    try {
+      const stored = localStorage.getItem("color-scheme") || localStorage.getItem("theme");
+      const meta = getColorSchemeMeta();
+      if (meta && (stored === "light" || stored === "dark")) {
+        meta.content = stored;
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  // Synchronize the native popover attribute outside SSR/JSX so desktop never inherits UA popover hiding
+  useLayoutEffect(() => {
+    const menu = menuRef.current;
+    if (!menu) return;
+
+    if (isDesktop) {
+      hideMenuPopover(menu);
+      menu.removeAttribute("popover");
+    } else {
+      menu.setAttribute("popover", "auto");
+    }
+  }, [isDesktop]);
 
   const toggleTheme = () => {
     const meta = getColorSchemeMeta();
@@ -143,6 +171,33 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (!effectiveIsOpen || Object.hasOwn(HTMLElement.prototype, "popover")) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+        hamburgerRef.current?.focus();
+      }
+    };
+
+    const handlePointerDown = (event: PointerEvent) => {
+      const target = event.target as Node | null;
+      if (!target) return;
+      if (menuRef.current?.contains(target) || hamburgerRef.current?.contains(target)) {
+        return;
+      }
+      setIsOpen(false);
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("pointerdown", handlePointerDown);
+    };
+  }, [effectiveIsOpen]);
+
   const closeMenu = () => {
     hideMenuPopover(menuRef.current);
     setIsOpen(false);
@@ -180,13 +235,12 @@ export default function Navbar() {
           <ul
             ref={menuRef}
             id="mobile-menu"
-            popover={isDesktop ? undefined : "auto"}
-            data-open={isOpen || undefined}
+            data-open={effectiveIsOpen || undefined}
             onToggle={(event) => {
               const nativeEvent = event.nativeEvent as ToggleEvent;
               setIsOpen(nativeEvent.newState === "open");
             }}
-            className="hidden max-md:[&:popover-open]:flex max-md:data-[open=true]:flex md:flex m-0 max-md:fixed max-md:top-18 max-md:end-4 max-md:start-auto max-md:w-[min(80dvw,18rem)] max-md:max-h-[calc(100dvh-5.5rem)] max-md:overflow-auto max-md:flex-col max-md:items-stretch max-md:gap-1 max-md:rounded-2xl max-md:border max-md:border-card-border max-md:bg-background/95 max-md:text-foreground max-md:backdrop-blur-md max-md:p-3 max-md:shadow-2xl md:static md:flex-row md:items-center md:gap-8 md:border-0 md:bg-transparent md:p-0 md:shadow-none md:overflow-visible"
+            className="hidden max-md:[&:popover-open]:flex max-md:data-[open=true]:flex md:flex m-0 max-md:fixed max-md:not-supports-[top:anchor(bottom)]:top-18 max-md:supports-[top:anchor(bottom)]:[top:calc(anchor(--menu-button_bottom)+0.5rem)] max-md:end-4 max-md:start-auto max-md:w-[min(80dvw,18rem)] max-md:max-h-[calc(100dvh-5.5rem)] max-md:overflow-auto max-md:flex-col max-md:items-stretch max-md:gap-1 max-md:rounded-2xl max-md:border max-md:border-card-border max-md:bg-background/95 max-md:text-foreground max-md:backdrop-blur-md max-md:p-3 max-md:shadow-2xl md:static md:flex-row md:items-center md:gap-8 md:border-0 md:bg-transparent md:p-0 md:shadow-none md:overflow-visible"
           >
             {navLinks.map((link) => {
               const isActive = activeSection === link.sectionId;
@@ -270,26 +324,27 @@ export default function Navbar() {
 
           {/* Mobile hamburger */}
           <button
+            ref={hamburgerRef}
             type="button"
             popoverTarget="mobile-menu"
             popoverTargetAction="toggle"
             onClick={handleHamburgerClick}
-            className="md:hidden flex flex-col justify-center items-center gap-1.5 min-w-10 min-h-10 p-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            aria-label={isOpen ? "Chiudi menu di navigazione" : "Apri menu di navigazione"}
-            aria-expanded={isOpen}
+            className="md:hidden max-md:[anchor-name:--menu-button] flex flex-col justify-center items-center gap-1.5 min-w-10 min-h-10 p-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            aria-label={effectiveIsOpen ? "Chiudi menu di navigazione" : "Apri menu di navigazione"}
+            aria-expanded={effectiveIsOpen}
             aria-controls="mobile-menu"
           >
             <span
               aria-hidden="true"
-              className={`block h-0.5 w-6 bg-foreground transition-transform motion-reduce:transition-none ${isOpen ? "rotate-45 translate-y-2" : ""}`}
+              className={`block h-0.5 w-6 bg-foreground transition-transform motion-reduce:transition-none ${effectiveIsOpen ? "rotate-45 translate-y-2" : ""}`}
             />
             <span
               aria-hidden="true"
-              className={`block h-0.5 w-6 bg-foreground transition-opacity motion-reduce:transition-none ${isOpen ? "opacity-0" : ""}`}
+              className={`block h-0.5 w-6 bg-foreground transition-opacity motion-reduce:transition-none ${effectiveIsOpen ? "opacity-0" : ""}`}
             />
             <span
               aria-hidden="true"
-              className={`block h-0.5 w-6 bg-foreground transition-transform motion-reduce:transition-none ${isOpen ? "-rotate-45 -translate-y-2" : ""}`}
+              className={`block h-0.5 w-6 bg-foreground transition-transform motion-reduce:transition-none ${effectiveIsOpen ? "-rotate-45 -translate-y-2" : ""}`}
             />
           </button>
         </div>

@@ -67,7 +67,7 @@ const projects: Project[] = [
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-24 px-6" aria-labelledby="projects-heading">
+    <section id="projects" tabIndex={-1} className="py-24 px-6 focus:outline-none" aria-labelledby="projects-heading">
       <div className="mx-auto max-w-6xl">
         <h2
           id="projects-heading"
@@ -81,7 +81,11 @@ export default function Projects() {
           {projects.map((project) => (
             <article
               key={project.title}
-              className="group relative flex h-full flex-col justify-between rounded-2xl border border-card-border bg-card-bg p-5 overflow-hidden transition-all hover:-translate-y-1 hover:border-accent hover:shadow-xl hover:shadow-blue-500/5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              className={`group relative flex h-full flex-col justify-between rounded-2xl border border-card-border bg-card-bg p-5 overflow-hidden${
+                project.link
+                  ? " transition-all hover:-translate-y-1 hover:border-accent hover:shadow-xl hover:shadow-blue-500/5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-accent"
+                  : ""
+              }`}
             >
               <div>
                 {/* Visual image preview */}
@@ -94,7 +98,11 @@ export default function Projects() {
                     loading="lazy"
                     className={`w-full h-full object-cover ${
                       project.imagePosition ?? "object-center"
-                    } group-hover:scale-105 transition-transform duration-300 motion-reduce:transition-none motion-reduce:group-hover:scale-100`}
+                    }${
+                      project.link
+                        ? " group-hover:scale-105 transition-transform duration-300 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                        : ""
+                    }`}
                   />
 
                   {/* Team project badge if applicable */}
@@ -143,13 +151,17 @@ export default function Projects() {
                 <p className="text-xs font-mono uppercase tracking-wider text-accent mb-1 font-semibold">
                   {project.subtitle}
                 </p>
-                <h3 className="text-lg font-bold text-foreground group-hover:text-accent transition-colors">
+                <h3
+                  className={`text-lg font-bold text-foreground${
+                    project.link ? " group-hover:text-accent transition-colors" : ""
+                  }`}
+                >
                   {project.link ? (
                     <a
                       href={project.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent rounded"
+                      className="after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent supports-[selector(:has(*))]:focus-visible:outline-none rounded"
                     >
                       {project.title}
                       <span className="sr-only"> (si apre in una nuova scheda)</span>
@@ -163,7 +175,7 @@ export default function Projects() {
                 </p>
               </div>
 
-              <ul className="mt-5 pt-4 border-t border-card-border/60 flex flex-wrap gap-2" aria-label={`Tecnologie di ${project.title}`}>
+              <ul role="list" className="mt-5 pt-4 border-t border-card-border/60 flex flex-wrap gap-2" aria-label={`Tecnologie di ${project.title}`}>
                 {project.tags.map((tag) => (
                   <li
                     key={tag}

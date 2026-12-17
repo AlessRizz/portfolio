@@ -1,6 +1,6 @@
 export default function Contact() {
   return (
-    <section id="contact" className="py-24 px-6 bg-card-bg/50" aria-labelledby="contact-heading">
+    <section id="contact" tabIndex={-1} className="py-24 px-6 bg-card-bg/50 focus:outline-none" aria-labelledby="contact-heading">
       <div className="mx-auto max-w-2xl text-center">
         <h2 id="contact-heading" className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
           Contattami

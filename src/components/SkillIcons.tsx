@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 export function HtmlIcon() {
   return (
     <svg viewBox="0 0 128 128" className="w-9 h-9" aria-hidden="true">
@@ -70,10 +72,15 @@ export function ReactIcon() {
 }
 
 export function NextJsIcon() {
+  const id = useId();
+  const maskId = `${id}-mask`;
+  const paint0Id = `${id}-paint0`;
+  const paint1Id = `${id}-paint1`;
+
   return (
     <svg viewBox="0 0 180 180" className="w-9 h-9 text-zinc-950 dark:text-white" aria-hidden="true">
       <mask
-        id="nextjs-mask"
+        id={maskId}
         maskUnits="userSpaceOnUse"
         x="0"
         y="0"
@@ -82,17 +89,17 @@ export function NextJsIcon() {
       >
         <circle cx="90" cy="90" r="90" fill="#FFFFFF" />
       </mask>
-      <g mask="url(#nextjs-mask)">
+      <g mask={`url(#${maskId})`}>
         <circle cx="90" cy="90" r="90" fill="currentColor" />
         <path
-          fill="url(#nextjs-paint0)"
+          fill={`url(#${paint0Id})`}
           d="M149.508 157.52L69.142 54H54v71.97h12.114V69.384l73.885 95.461a90.304 90.304 0 0 0 9.509-7.325z"
         />
-        <rect x="115" y="54" width="12" height="72" fill="url(#nextjs-paint1)" />
+        <rect x="115" y="54" width="12" height="72" fill={`url(#${paint1Id})`} />
       </g>
       <defs>
         <linearGradient
-          id="nextjs-paint0"
+          id={paint0Id}
           x1="109"
           y1="116.5"
           x2="144.5"
@@ -103,7 +110,7 @@ export function NextJsIcon() {
           <stop offset="1" className="[stop-color:#FFFFFF] dark:[stop-color:#09090B]" stopOpacity="0" />
         </linearGradient>
         <linearGradient
-          id="nextjs-paint1"
+          id={paint1Id}
           x1="121"
           y1="54"
           x2="120.799"
@@ -119,10 +126,14 @@ export function NextJsIcon() {
 }
 
 export function AngularIcon() {
+  const id = useId();
+  const grad0Id = `${id}-grad0`;
+  const grad1Id = `${id}-grad1`;
+
   return (
     <svg viewBox="0 0 223 236" className="w-9 h-9" aria-hidden="true">
       <defs>
-        <linearGradient id="angular-grad-0" x1="0%" y1="100%" x2="100%" y2="0%">
+        <linearGradient id={grad0Id} x1="0%" y1="100%" x2="100%" y2="0%">
           <stop offset="0%" stopColor="#E40035" />
           <stop offset="24%" stopColor="#F60A48" />
           <stop offset="35%" stopColor="#F20755" />
@@ -130,17 +141,17 @@ export function AngularIcon() {
           <stop offset="75%" stopColor="#9717E7" />
           <stop offset="100%" stopColor="#6C00F5" />
         </linearGradient>
-        <linearGradient id="angular-grad-1" x1="20%" y1="10%" x2="70%" y2="90%">
+        <linearGradient id={grad1Id} x1="20%" y1="10%" x2="70%" y2="90%">
           <stop offset="0%" stopColor="#FF31D9" />
           <stop offset="100%" stopColor="#FF5BE1" stopOpacity="0" />
         </linearGradient>
       </defs>
       <path
-        fill="url(#angular-grad-0)"
+        fill={`url(#${grad0Id})`}
         d="M222.077 39.192l-8.019 125.923L137.387 0l84.69 39.192zm-53.105 162.825l-57.933 33.056-57.934-33.056 11.783-28.556h92.301l11.783 28.556zM111.039 62.675l30.357 73.803H80.681l30.358-73.803zM7.937 165.115L0 39.192 84.69 0 7.937 165.115z"
       />
       <path
-        fill="url(#angular-grad-1)"
+        fill={`url(#${grad1Id})`}
         d="M222.077 39.192l-8.019 125.923L137.387 0l84.69 39.192zm-53.105 162.825l-57.933 33.056-57.934-33.056 11.783-28.556h92.301l11.783 28.556zM111.039 62.675l30.357 73.803H80.681l30.358-73.803zM7.937 165.115L0 39.192 84.69 0 7.937 165.115z"
       />
     </svg>
@@ -171,24 +182,28 @@ export function PhpIcon() {
 }
 
 export function PythonIcon() {
+  const id = useId();
+  const blueId = `${id}-blue`;
+  const yellowId = `${id}-yellow`;
+
   return (
     <svg viewBox="0 0 128 128" className="w-9 h-9" aria-hidden="true">
       <defs>
-        <linearGradient id="python-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+        <linearGradient id={blueId} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#387EB8" />
           <stop offset="100%" stopColor="#366994" />
         </linearGradient>
-        <linearGradient id="python-yellow" x1="0%" y1="0%" x2="100%" y2="100%">
+        <linearGradient id={yellowId} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#FFE052" />
           <stop offset="100%" stopColor="#FFC331" />
         </linearGradient>
       </defs>
       <path
-        fill="url(#python-blue)"
+        fill={`url(#${blueId})`}
         d="M63.4 9.5c-27.1 0-25.4 11.7-25.4 11.7l.1 12.2h25.9v3.7H27.7S10.2 35 10.2 62.6c0 27.6 15.2 26.6 15.2 26.6h9.1V76.3s-.5-15.2 15-15.2h25.7s14.5.2 14.5-14V23.7S91.9 9.5 63.4 9.5zM49 17.8c2.6 0 4.7 2.1 4.7 4.7s-2.1 4.7-4.7 4.7-4.7-2.1-4.7-4.7 2.1-4.7 4.7-4.7z"
       />
       <path
-        fill="url(#python-yellow)"
+        fill={`url(#${yellowId})`}
         d="M64.6 118.5c27.1 0 25.4-11.7 25.4-11.7l-.1-12.2H64v-3.7h36.3s17.5 2.1 17.5-25.5c0-27.6-15.2-26.6-15.2-26.6h-9.1v12.9s.5 15.2-15 15.2H52.8s-14.5-.2-14.5 14v23.4s-2.2 14.2 26.3 14.2zM79 110.2c-2.6 0-4.7-2.1-4.7-4.7s2.1-4.7 4.7-4.7 4.7 2.1 4.7 4.7-2.1 4.7-4.7 4.7z"
       />
     </svg>
@@ -209,16 +224,18 @@ export function TailwindIcon() {
 }
 
 export function BootstrapIcon() {
+  const gradId = useId();
+
   return (
     <svg viewBox="0 0 118 94" className="w-9 h-9" aria-hidden="true">
       <defs>
-        <linearGradient id="bootstrap-grad" x1="10" y1="0" x2="108" y2="94" gradientUnits="userSpaceOnUse">
+        <linearGradient id={gradId} x1="10" y1="0" x2="108" y2="94" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#9013FE" />
           <stop offset="100%" stopColor="#6610F2" />
         </linearGradient>
       </defs>
       <path
-        fill="url(#bootstrap-grad)"
+        fill={`url(#${gradId})`}
         d="M24.507 12.172C24.28 5.654 29.366 0 36.197 0h45.611c6.83 0 11.917 5.654 11.69 12.172-.218 6.265.066 14.377 2.11 20.99 2.05 6.633 5.51 10.824 11.17 11.363v4.95c-5.66.539-9.12 4.73-11.17 11.363-2.044 6.613-2.328 14.725-2.11 20.99.227 6.518-4.86 12.172-11.69 12.172H36.197c-6.83 0-11.916-5.654-11.69-12.172.218-6.265-.066-14.377-2.11-20.99-2.05-6.633-5.51-10.824-11.17-11.363v-4.95c5.66-.539 9.12-4.73 11.17-11.363 2.044-6.613 2.328-14.725 2.11-20.99z"
       />
       <path
