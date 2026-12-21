@@ -154,21 +154,56 @@ export default function Navbar() {
 
     if (elements.length === 0) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+    const lastSectionId = elements[elements.length - 1].id;
+    let rafId: number | null = null;
 
-        if (visible.length > 0) {
-          setActiveSection(visible[0].target.id);
+    const updateActiveSection = () => {
+      rafId = null;
+      const isAtBottom =
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 2;
+
+      if (isAtBottom) {
+        setActiveSection(lastSectionId);
+        return;
+      }
+
+      const triggerY = Math.max(120, window.innerHeight * 0.35);
+      let current = elements[0].id;
+
+      for (const el of elements) {
+        if (el.getBoundingClientRect().top <= triggerY) {
+          current = el.id;
+        } else {
+          break;
         }
-      },
-      { rootMargin: "-30% 0px -55% 0px", threshold: [0.1, 0.25, 0.5] }
-    );
+      }
+
+      setActiveSection(current);
+    };
+
+    const scheduleUpdate = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(updateActiveSection);
+    };
+
+    const observer = new IntersectionObserver(scheduleUpdate, {
+      threshold: 0,
+    });
 
     elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
+    updateActiveSection();
+
+    return () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
+      observer.disconnect();
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+    };
   }, []);
 
   useEffect(() => {
