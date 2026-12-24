@@ -99,45 +99,19 @@ html {
   }
 
   @keyframes scroll-wheel {
-    0% {
-      transform: translateY(0);
-      opacity: 1;
-    }
-    65% {
-      transform: translateY(12px);
-      opacity: 0;
-    }
-    66% {
-      transform: translateY(0);
-      opacity: 0;
-    }
+    0%,
     100% {
       transform: translateY(0);
       opacity: 1;
     }
+    50% {
+      transform: translateY(12px);
+      opacity: 0.6;
+    }
   }
 
   .animate-scroll-wheel {
-    animation: scroll-wheel 1.8s ease-in-out infinite;
-  }
-
-  @supports (animation-timeline: scroll()) {
-    @keyframes scroll-hint-fade {
-      from {
-        opacity: 1;
-        transform: translateY(0);
-      }
-      to {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-    }
-
-    .animate-scroll-hint {
-      animation: scroll-hint-fade linear both;
-      animation-timeline: scroll(root block);
-      animation-range: 0px 180px;
-    }
+    animation: scroll-wheel 1.6s ease-in-out infinite;
   }
 }
 

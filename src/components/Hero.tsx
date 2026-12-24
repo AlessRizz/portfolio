@@ -77,7 +77,7 @@ export default function Hero() {
       </div>
 
       {/* Scroll indicator */}
-      <div className="mt-10 sm:mt-14 animate-scroll-hint" aria-hidden="true">
+      <div className="mt-10 sm:mt-14" aria-hidden="true">
         <div className="w-6 h-10 rounded-full border-2 border-muted flex justify-center pt-2">
           <div className="w-1 h-2 bg-muted rounded-full animate-scroll-wheel" />
         </div>
